@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Post It",
+  "version": "1.0.0",
+  "description": "Note why you opened each page. Your note pops up when you return after a while and stays with tab history.",
+  "permissions": ["storage", "history", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "post-it.js" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["post-it.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_title": "Post It – View tab notes" }
+}
